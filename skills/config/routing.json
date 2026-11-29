@@ -335,5 +335,24 @@
     "R22", "R45", "R6", "R7", "R8", "R34", "R28", "R17", "R16", "R18", "R24",
     "R37", "R23", "R35", "R25", "R44", "R36", "R29", "R38", "R32", "R26", "R27",
     "R10", "R11", "R12", "R13", "R14", "R15", "R19", "R40", "R20", "R39", "R41", "R0"
-  ]
+  ],
+  "backends": {
+    "description": "可选的工具提供方（tool provider）层，不参与 PRIMARY 路由。routes/priority 永远决定 PRIMARY skill；backends 只在对应 skill 被选中且该后端的 MCP 工具已注册时，作为补充工具源被优先使用，否则静默回退到该 skill 自身的原生工具链。master-route.* 与 verify-routing-coherence.ps1 不读取本键。",
+    "rea-backend": {
+      "skill": "rea-backend/SKILL.md",
+      "optional": true,
+      "toolProviderOnly": true,
+      "detect": "MCP 工具 binary_session({}).tool_availability 或 `npx -y rea-agents@latest doctor --json`",
+      "mcpNames": ["rea"],
+      "preferWhen": "registered",
+      "appliesTo": {
+        "native": { "routes": ["R6", "R22", "R45", "R0"], "fallbackSkills": ["ida-reverse/SKILL.md", "ghidra-reverse/SKILL.md", "binary-ninja-reverse/SKILL.md", "reverse-engineering/SKILL.md"] },
+        "electron": { "routes": ["R3"], "fallbackSkills": ["js-reverse/SKILL.md"] },
+        "apk": { "routes": ["R1"], "fallbackSkills": ["apk-reverse/SKILL.md"] },
+        "dotnet": { "routes": ["R5"], "fallbackSkills": ["dotnet-reverse/SKILL.md"] },
+        "thick-client": { "routes": ["R32"], "fallbackSkills": ["thick-client/SKILL.md"] }
+      },
+      "fallbackPolicy": "若 REA 未注册或无法打开目标，则按 routes/priority 选中的 PRIMARY skill 原生完成任务；REA 缺失不得阻塞任何任务。"
+    }
+  }
 }

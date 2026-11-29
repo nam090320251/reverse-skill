@@ -44,6 +44,7 @@
 | [pwn-chain](pwn-chain/SKILL.md) | 从逆向走到可用利用 (Working Exploit) 的全链路工程化方法。 |
 | [radare2](radare2/SKILL.md) | Use this skill whenever the user wants to analyze binaries with radare2/r2 from the command line, including reverse engineering, disassembly, function analys... |
 | [radio-sdr](radio-sdr/SKILL.md) | Use for authorized RF/SDR security research including signal identification, replay feasibility study in shielded labs, and wireless protocol analysis outsid... |
+| [rea-backend](rea-backend/SKILL.md) | Optional REA (morluto/rea) MCP backend for authorized native, Electron, and APK reverse engineering. Use only when REA MCP tools are registered. |
 | [dsl-vm-reverse](reverse-engineering/dsl-vm-reverse/SKILL.md) | Reverse JavaScript-based custom DSL/VM interpreters, non-standard WASM-like runtimes, and risk-control engines. Use when analyzing IIFE or switch-based opcod... |
 | [reverse-engineering](reverse-engineering/SKILL.md) | Provides reverse engineering techniques. Use when the main job is to understand how a compiled, obfuscated, packed, or virtualized target works before exploi... |
 | [supply-chain-security](supply-chain-security/SKILL.md) | Use for software supply-chain security assessment covering SBOM, SCA, CI/CD pipelines, container images, build integrity, dependency provenance, and vulnerab... |
@@ -93,6 +94,7 @@ skills/protocol-reverse/
 skills/pwn-chain/
 skills/radare2/
 skills/radio-sdr/
+skills/rea-backend/
 skills/reverse-engineering/dsl-vm-reverse/
 skills/reverse-engineering/
 skills/supply-chain-security/

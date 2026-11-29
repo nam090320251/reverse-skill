@@ -388,6 +388,16 @@ function Get-ReverseToolCatalog {
             Fallbacks = @()
         }
         [pscustomobject]@{
+            Name = 'rea'
+            Skill = 'rea-backend'
+            Purpose = '可选 REA 逆向 MCP 后端（需 npx rea-agents setup 并在客户端注册 rea MCP；npx 本身不代表该能力已安装）'
+            FixedVersion = 'rea-agents@6.10.1'
+            VersionArgs = @('--version')
+            Fallbacks = @(
+                [pscustomobject]@{ Type = 'command'; Value = 'rea' }
+            )
+        }
+        [pscustomobject]@{
             Name = 'xquik-mcp'
             Skill = 'threat-intelligence'
             Purpose = '公开 X/Twitter 威胁情报采集的远程 MCP（需客户端登记与 OAuth）'

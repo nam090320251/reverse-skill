@@ -49,6 +49,8 @@
 | 注册 MCP | 用户确认 + tool-index 刷新 | 静默写入全局 MCP 指向未知 URL |
 | 跑社区 Python 一键 pentest | 授权 lab + 读源码后 | 直接生产目标 + 未知脚本 |
 
+> 可选后端 REA（`rea-backend/`）：只信官方来源（`morluto/rea`、`rea.tools`、npm `rea-agents`、MCP 注册表 `io.github.morluto/rea`），抄来的 README/镜像不作数。`npx rea-agents setup` 会写客户端全局 MCP 配置，属 approval-gated：先披露再执行；manifest 标 `canAutoInstall:false`，不自动安装。商业 native provider（IDA/Hopper/JEB）必须合法获取与授权。
+
 ## 5. 本包作者/贡献者
 
 - 新 skill：CONTRIBUTING + ACTION REQUIRED + 完成自检  

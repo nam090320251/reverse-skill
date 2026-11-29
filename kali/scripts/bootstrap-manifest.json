@@ -136,6 +136,27 @@
       "kaliNote": "Requires the separately installed Reqable desktop application and its local API."
     },
     {
+      "name": "rea",
+      "bootstrapKind": "npm-mcp",
+      "npmPackage": "rea-agents@6.10.1",
+      "mcpNames": [
+        "rea"
+      ],
+      "mcpCommand": "npx",
+      "mcpArgs": [
+        "-y",
+        "rea-agents@6.10.1",
+        "mcp"
+      ],
+      "mcpEnv": {},
+      "docsUrl": "https://github.com/morluto/rea",
+      "canAutoInstall": false,
+      "verifyCommand": "npx",
+      "pinnedVersion": "6.10.1",
+      "manualInstallHint": "Run `npx rea-agents setup` from a trusted directory outside the analyzed project; it previews changes, requires approval, backs up the existing config, and registers the `rea` MCP server. Restart the client afterward.",
+      "kaliNote": "Optional reverse-engineering tool provider (morluto/rea, MIT). Not auto-installed: setup writes client-global MCP config and is approval-gated. On Kali, obtain and license commercial native providers (IDA/Hopper/JEB) separately; reverse-skill routing stays primary and rea-backend only supplies tools."
+    },
+    {
       "name": "jshookmcp",
       "bootstrapKind": "npm-mcp",
       "npmPackage": "@jshookmcp/jshook@0.3.4",

@@ -246,6 +246,7 @@ Full dependency table with paths in the original [README.md](README.md).
 | APK reverse engineering | `apk-reverse\` | Unpack, jadx, smali, repackaging, Frida, native dispatch; optional licensed JEB Pro cross-check |
 | IDA Pro | `ida-reverse\` | Deep binary RE and `idapro_*` workflows |
 | Binary Ninja | `binary-ninja-reverse\` | HLIL/MLIL/LLIL, Python API, and optional loopback MCP integration |
+| REA optional backend | `rea-backend\` | Optional tool provider (morluto/rea MCP) for native / Electron / APK targets; reverse-skill routing stays primary and this only supplies tools |
 | JS / Web | `js-reverse\` | Frontend signatures, request chains, environment simulation, SourceMap / AST / Hook |
 | radare2 | `radare2\` | CLI reconnaissance, strings, imports/exports, patching |
 | General methodology | `reverse-engineering\` | Cross-language, cross-platform, anti-analysis, pattern library |
@@ -278,6 +279,16 @@ Full dependency table with paths in the original [README.md](README.md).
 - Diagrams / architecture diagrams / attack-path diagrams → `diagram-generator\SKILL.md`
 - OLLVM deobfuscation → `reverse-engineering/references/ollvm-deobfuscation.md`
 - CTF challenge → dispatch first through the `CTF-Sandbox-Orchestrator` controller
+
+### Optional Backend: REA (completely optional)
+
+REA ([`morluto/rea`](https://github.com/morluto/rea), MIT, npm `rea-agents`) is an **optional tool provider**, not a route. The PRIMARY skill is always chosen by `skills/config/routing.json`; REA only supplements that skill when its MCP tools are registered.
+
+- **Fully optional.** If REA is not installed or registered, routing is unchanged and the existing skills complete the task. REA being absent never blocks anything.
+- **Detect, don't assume.** Call the `binary_session` MCP tool with `{}` and read `result.tool_availability`, or run `npx -y rea-agents@latest doctor --json` (read-only). The `rea` capability also appears in `skills/tool-index.md` after a refresh.
+- **Setup is approval-gated.** `npx rea-agents setup` writes client-global MCP config; it previews changes, requires approval, backs up the config, and registers the `rea` MCP server. Disclose and get consent before running it. The bootstrap manifest marks `rea` as `canAutoInstall:false`.
+- **Where it helps:** native binaries → falls back to `ida-reverse` / `ghidra-reverse` / `binary-ninja-reverse` / `reverse-engineering`; Electron/JS → `js-reverse`; APK → `apk-reverse`; .NET → `dotnet-reverse`; thick client → `thick-client`.
+- **Evidence mapping:** REA's `evidence_id`, `limitations`, and `residual_unknowns` map into the repository's Evidence → Finding → Path chain (`skills/ops/evidence-finding-path.md`). A single REA evidence item must not auto-promote a Finding to `validated`. Full contract in `skills/rea-backend/SKILL.md`.
 
 ---
 

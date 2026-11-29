@@ -125,6 +125,15 @@ python3 skills/case-review/scripts/review_case.py work/<case> --verify-hashes --
 
 未命中强关键词 → PRIMARY=`R0`，并提示打开 `routing.md`（歧义附录，不是第二套路由器）。
 
+## 可选后端（tool provider，不参与优先级表）
+
+> REA (`rea-backend/`) 是可选的工具提供方，**不是一条路由**，不进入上面的优先级表。路由仍先用 routes/priority 选出 PRIMARY skill；只有当该 skill 处理 native / Electron / APK / .NET / 厚客户端目标，且 REA 的 MCP 工具已注册时，才把 REA 作为补充工具源优先使用，否则静默回退到该 skill 自身的原生工具链。契约见 `config/routing.json` 的 `backends` 键与 `rea-backend/SKILL.md`。
+
+- 检测：MCP 工具 `binary_session({}).tool_availability`，或 `npx -y rea-agents@latest doctor --json`（只读）。
+- 未注册 / 打不开目标 → 按 PRIMARY skill 原生完成；REA 缺失不得阻塞任务。
+- 覆盖关系（PRIMARY → REA 补充，回退同 PRIMARY）：native=`ida-reverse` / `ghidra-reverse` / `binary-ninja-reverse` / `reverse-engineering`；Electron=`js-reverse`；APK=`apk-reverse`；.NET=`dotnet-reverse`；厚客户端=`thick-client`。
+- 证据：REA 的 `evidence_id` / `limitations` / `residual_unknowns` 按 `ops/evidence-finding-path.md` 映射；单条 REA 证据不得自动晋升为 validated。
+
 ## 边界
 
 | 任务 | 处理 |

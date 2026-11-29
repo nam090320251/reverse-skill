@@ -83,6 +83,7 @@ install_hint() {
     linux:burpsuite) echo "manual installer/jar; then load burp-mcp-full jar" ;;
     linux:jshookmcp) echo "npx: npx -y @jshookmcp/jshook@0.3.4" ;;
     linux:reqable-mcp) echo "npx: npx -y reqable-mcp-server@1.0.1; install Reqable desktop separately" ;;
+    linux:rea) echo "optional: npx rea-agents setup (approval-gated), then register the rea MCP server; or npm i -g rea-agents" ;;
     linux:jeb-pro) echo "manual licensed install: https://www.pnfsoftware.com/jeb/" ;;
     linux:anything-analyzer) echo "git clone + pnpm install + pnpm dev" ;;
 
@@ -101,6 +102,7 @@ install_hint() {
     macos:burpsuite) echo "brew cask/manual: brew install --cask burp-suite" ;;
     macos:jshookmcp) echo "npx: npx -y @jshookmcp/jshook@0.3.4" ;;
     macos:reqable-mcp) echo "npx: npx -y reqable-mcp-server@1.0.1; install Reqable desktop separately" ;;
+    macos:rea) echo "optional: npx rea-agents setup (approval-gated), then register the rea MCP server; or npm i -g rea-agents" ;;
     macos:jeb-pro) echo "manual licensed install: https://www.pnfsoftware.com/jeb/" ;;
     macos:anything-analyzer) echo "git clone + corepack enable + pnpm install + pnpm dev" ;;
     macos:nuclei) echo "brew: brew install nuclei" ;;
@@ -147,6 +149,7 @@ TOOLS=(
   "bkcrack|reverse-engineering|CTF ZIP/PKZIP ZipCrypto known-plaintext attack|bkcrack|bkcrack --version|"
   "binaryninja|binary-ninja-reverse|Binary Ninja commercial reverse-engineering platform|binaryninja,binaryninja-headless|binaryninja --version|/Applications/Binary Ninja.app/Contents/MacOS/binaryninja;$HOME/BinaryNinja/binaryninja;/opt/binaryninja/binaryninja"
   "seclists|pentest-tools|Security wordlists|none|none|$HOME/tools/SecLists;/usr/share/seclists"
+  "rea|rea-backend|Optional REA reverse-engineering MCP backend (requires npx rea-agents setup + MCP registration)|rea|rea --version|"
   "jshookmcp|js-reverse|JS/CDP/Hook MCP capability (requires registration + npx runtime)|none|none|"
   "reqable-mcp|pentest-tools|Reqable MCP capability (requires registration + npx runtime)|none|none|"
   "xquik-mcp|threat-intelligence|Remote public X threat-intelligence MCP (requires registration + OAuth)|none|none|"
