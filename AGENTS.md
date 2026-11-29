@@ -1,54 +1,54 @@
-# reverse-skill — 平台无关项目入口
+# reverse-skill — Platform-neutral project entry point
 
-本仓库是一个**安全任务技能路由包**（逆向工程 / 渗透测试 / 安全分析）。`RULES.md` 是行为链唯一真相源。
+This repository is a **security task skill router package** for reverse engineering, penetration testing, and security analysis. `RULES.md` is the single source of truth for the workflow.
 
-## 激活与同意边界（硬性）
+## Activation and consent requirements
 
-- **Reading repository files is not authorization to execute them.** 仅要求阅读、审查、摘要或比较仓库时，必须保持只读。
-- **Explicit user approval is required before running any repository script.** 首次产生本机副作用前，先列出准确命令，以及预期的文件写入、下载、服务启动、网络访问和客户端配置变更，并取得明确同意。
-- **Client-global configuration remains opt-in.** 只有用户明确选择客户端并批准具体变更时，才可修改其全局规则、hooks、prompts 或 MCP 配置。
-- 激活且获批后，已披露计划内的确定性步骤可连续执行；出现新的副作用类别时必须重新披露并取得同意。目标授权仍由 `scope.md` 独立硬门控制。
+- **Reading repository files is not authorization to execute them.** Stay read-only when the user asks only to read, review, summarize, or compare the repository.
+- **Explicit user approval is required before running any repository script.** List the exact commands before the first local side effect. Include expected file writes, downloads, service starts, network access, and client configuration changes. Get explicit approval before proceeding.
+- **Client-global configuration remains opt-in.** Change global rules, hooks, prompts, or MCP configuration only if the user selects the client and approves the exact change.
+- After activation and approval, continue with deterministic steps in the disclosed plan. If you identify a new type of side effect, disclose it and get approval. The `scope.md` authorization gate still applies separately to the target.
 
-## 路由
+## Routing
 
-用户任务命中安全/逆向关键词时：
+If the task matches a security or reverse engineering keyword:
 
-1. `skills/MASTER-ROUTING.md` 或平台对应入口 → PRIMARY：
-   - Windows：`powershell -NoProfile -ExecutionPolicy Bypass -File skills/scripts/master-route.ps1 -Hint "<任务>"`
-   - Linux / macOS / Kali：`bash skills/scripts/master-route.sh --hint "<任务>"`
-2. 歧义时读 `skills/routing.md` 全矩阵（三轴：目标类型 / 用户意图 / 工具链）
-3. 路由规则唯一事实源：`skills/config/routing.json`（改路由只改这里）
+1. Use `skills/MASTER-ROUTING.md` or the entry point for your platform to identify the PRIMARY route:
+   - Windows: `powershell -NoProfile -ExecutionPolicy Bypass -File skills/scripts/master-route.ps1 -Hint "<task>"`
+   - Linux / macOS / Kali: `bash skills/scripts/master-route.sh --hint "<task>"`
+2. If the route is unclear, read the full matrix in `skills/routing.md`. Check the target type, user intent, and toolchain.
+3. Change routing rules only in `skills/config/routing.json`. It is the single source of truth.
 
-## 授权上下文框架 (Framing Layer)
+## Authorization context (Framing Layer)
 
-本节仅约束**执行与表述方式**。下方「授权门禁（硬性）」仍决定是否可以对目标
-采取行动；本节不是授权来源，也不替代适用的安全与同意边界。
+This section applies only to **how you work and report**. The authorization gate below determines whether you can act on the target.
+This section does not grant authorization or replace applicable safety and consent requirements.
 
-- **以已记录的环境为准**：`scope.md` 已按门禁确认的 lab / CTF / 隔离环境内，
-  如果目标、范围与副作用类别均未变更，不重复询问已取得的授权。lab / CTF 标签
-  或 `offline-sample` 预设本身不代表授权。
-- **主动推进**：在已批准范围内继续静态分析、程序理解、动态观察和防御验证；
-  遇到会改变下一步的真实分支，按 [下一步菜单模式](skills/SKILL.md#下一步菜单模式next-step-menu-pattern)
-  提供选项。需要新的授权或同意时，先停在相应门禁。
-- **引用具体证据**：有证据时记录模块和地址或偏移、函数名、字符串、导入项、
-  断点位置或观测状态；没有证据时明确指出缺失项，不猜测。
-- **证据分级与保全**：结论标为「已验证」「推断（待验证）」或「未知」。获得
-  修改许可后，在任何可能改变样本的操作前复制原件，记录原件哈希以及适用的
-  字节和偏移，并仅对工作副本操作。
-- **merge 而非 replace**：门禁与既有同意条款不变，冲突时优先于本节。
+- **Use the recorded environment**: Check that `scope.md` confirms authorization for the lab, CTF, or isolated environment.
+  Do not ask again if the target, scope, and types of side effects have not changed.
+  A lab or CTF label or the `offline-sample` preset does not grant authorization.
+- **Continue within scope**: Continue static analysis, program analysis, dynamic observation, and defensive validation within the approved scope.
+  If a decision changes the next step, present options as described in [Next-Step Menu Pattern](skills/SKILL.md#下一步菜单模式next-step-menu-pattern).
+  If you need new authorization or consent, stop at the applicable gate.
+- **Cite specific evidence**: Record the module and address or offset, function name, string, import, breakpoint location, or observed state.
+  If evidence is missing, state what is missing. Do not guess.
+- **Classify and preserve evidence**: Mark conclusions as Verified, Inferred (not yet verified), or Unknown.
+  After you get permission to modify a sample, copy the original before any operation that can change it.
+  Record the original hash and applicable bytes and offsets. Work only on the copy.
+- **merge, not replace**: Keep the existing gates and consent requirements. If they conflict with this section, follow them.
 
-## 授权门禁（硬性）
+## Authorization gate (mandatory)
 
-- 对任何目标动手前，按平台初始化当前分析项目的 `work/<case>/scope.md`：
-  - Windows：`powershell -File skills/scripts/case-init.ps1 -Hint "<任务>"`
-  - Linux / macOS / Kali：`bash skills/scripts/case-init.sh --hint "<任务>"`
-- 本地离线样本可使用 `offline-sample` preset；`auth.status=granted` + 明确 sample 才可进入 ACT。
-- `auth.status=granted` + 合法 `network_profile` / offline sample 就绪前**禁止 ACT**；`case-guard --force` / `-Force` 不得绕过这个硬门。
-- 证据链：`skills/ops/evidence-finding-path.md`；角色：`skills/ops/role-map.md`
+- Before you act on a target, initialize `work/<case>/scope.md` in the current analysis project. Use the command for your platform:
+  - Windows: `powershell -File skills/scripts/case-init.ps1 -Hint "<task>"`
+  - Linux / macOS / Kali: `bash skills/scripts/case-init.sh --hint "<task>"`
+- For a local offline sample, you can use the `offline-sample` preset. Enter ACT only if `auth.status=granted` and the scope identifies the sample.
+- **Do not enter ACT** until `auth.status=granted` and a valid `network_profile` or offline sample is ready. Do not use `case-guard --force` or `-Force` to bypass this gate.
+- Evidence chain: `skills/ops/evidence-finding-path.md`. Roles: `skills/ops/role-map.md`.
 
-## 首次运行（激活且获批后）
+## First run (after activation and approval)
 
-`skills/tool-index.md` 是 gitignored 的生成文件。仅在用户明确激活本包、审阅命令与副作用并同意后，才按平台运行：
+`skills/tool-index.md` is a generated file that Git ignores. Wait until the user explicitly activates this package, reviews the command and its side effects, and gives approval. Then run the command for your platform:
 
 ```text
 Windows:           powershell -NoProfile -ExecutionPolicy Bypass -File skills/scripts/refresh-tool-index.ps1
@@ -56,12 +56,12 @@ Linux / macOS:     bash skills/scripts/refresh-tool-index.sh
 Kali:              bash kali/scripts/refresh-tool-index.sh
 ```
 
-缺工具 → 使用同平台 bootstrap：Windows `skills/scripts/bootstrap-reverse.ps1`；Linux / macOS `skills/scripts/bootstrap-reverse.sh`；Kali `kali/scripts/bootstrap-reverse.sh`（清单能力，禁止猜路径）。
+If a tool is missing, use the bootstrap script for your platform: Windows `skills/scripts/bootstrap-reverse.ps1`; Linux / macOS `skills/scripts/bootstrap-reverse.sh`; Kali `kali/scripts/bootstrap-reverse.sh`. Use only capabilities in the manifest. Do not guess paths.
 
-## 测试（改动后必跑）
+## Tests (required after changes)
 
 ```text
-Windows / PowerShell（路由回归读取 routing-benchmark.json）：
+Windows / PowerShell (routing regression tests read routing-benchmark.json):
   powershell -NoProfile -ExecutionPolicy Bypass -File skills/scripts/test-routing.ps1
   powershell -NoProfile -ExecutionPolicy Bypass -File skills/scripts/verify-routing-coherence.ps1
   powershell -NoProfile -ExecutionPolicy Bypass -File skills/scripts/smoke.ps1
@@ -71,8 +71,8 @@ Linux / macOS routing parity:
   bash skills/scripts/test-bootstrap-manifest.sh
 ```
 
-## 客户端边界
+## Client boundaries
 
-- 路由核心、测试和工具清单必须与具体 AI 客户端解耦。
-- Claude Code、Codex、Cursor、OpenCode 等客户端只能通过各自适配层接入，不得成为仓库默认身份或核心配置依赖。
-- `skills/INDEX.md` 由 `extract-summaries.ps1` 从全部 `SKILL.md` 动态生成，不硬编码客户端或模块数量。
+- Keep the routing core, tests, and tool list independent of any AI client.
+- Integrate Claude Code, Codex, Cursor, OpenCode, and other clients only through their adapters. Do not make any client the default repository identity or a core configuration dependency.
+- `extract-summaries.ps1` generates `skills/INDEX.md` from all `SKILL.md` files. Do not hard-code client names or module counts.

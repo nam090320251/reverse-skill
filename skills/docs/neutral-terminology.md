@@ -1,59 +1,59 @@
-# 中立表述规范 (Neutral Terminology)
+# Neutral Terminology
 
-本文件是 reverse-skill 原创技术文档（分析笔记、报告、patch 说明、新增/改写的
-`skills/<module>/` 技术文件）的写作规范。用**精确的工程术语**区分观察、推断和
-操作；在有证据时记录地址、函数或字节。不要用中性措辞掩盖行为性质或安全影响。
+Use this guide for original reverse-skill technical documents. These include analysis notes, reports, patch notes, and new or revised technical files in `skills/<module>/`.
+Use **precise engineering terms** to distinguish observations, inferences, and actions.
+Record addresses, functions, or bytes when you have evidence. Do not use neutral terms to hide the nature of an action or its security impact.
 
-> 本规范适用于新增或改写的内容，包括本仓库编写的防御参考
-> （见 [来源说明](../reverse-skill/kb/defensive/PROVENANCE.md)）。不要求回溯改写历史副本。
+> This guide applies to new and revised content, including defensive references written for this repository
+> (see [Provenance](../reverse-skill/kb/defensive/PROVENANCE.md)). You do not have to revise historical copies.
 
-## 1. 术语对照表
+## 1. Terminology table
 
-| 原词 | 精确表述 | 适用条件 |
+| Original term | Precise term | When to use it |
 |---|---|---|
-| 破解 | 机制分析 | 仅适用于理解机制、未修改保护的分析；若观察到保护被移除，直述该事实 |
-| bypass / 绕过 | 控制流重定向 | 仅在证据表明控制流改变时描述机制；若结果是绕过控制，仍明示受影响的控制 |
-| 免杀 | 检测规避；检测面收敛 | 前者描述规避行为；后者仅用于防御方收敛检测规则范围，不是规避行为的同义词 |
-| 脱壳 | 运行时镜像观察、转储或重建 | 按证据分别记录，观察到解包迹象不等于已完成重建 |
-| patch（泛指） | 见下方「Patch 模式命名」 | 记录观察到的变更类型及影响，区分计划和实测 |
+| Cracking | Mechanism analysis | Use only for analysis that explains a mechanism without changing its protection. If you observe that someone removed the protection, say so. |
+| bypass | Control flow redirection | Use only if the evidence shows a change in control flow. If the result bypasses a control, identify that control. |
+| Antivirus evasion | Detection evasion; reduced detection scope | Use the first term for evasion. Use the second only when defenders narrow the scope of a detection rule. |
+| Unpacking | Runtime image observation, dump, or reconstruction | Choose the term that the evidence supports. Signs of unpacking do not prove that reconstruction is complete. |
+| patch (general) | See Patch pattern names below | Record the type and impact of the change you observed. Distinguish planned changes from test results. |
 
-> 表格会随使用持续扩充；遇到未覆盖的口语词，先按"这个词实际指代的技术动作是什么"
-> 自行套用同样的构词方式（`<动作对象> + <动作类型>`），不要生造模糊新词。
+> Extend this table when necessary. If a colloquial term is not listed, identify the technical action that it describes.
+> Use the format `<object> + <action type>`. Do not invent vague terms.
 
-## 2. Patch 模式命名
+## 2. Patch pattern names
 
-补丁/patch 类技术文档中，**禁止**笼统写"改了几个字节"或"patch 了一下"，必须从
-下表选取（或扩展）具体模式名称：
+**Do not** write “changed a few bytes” or “patched it” in technical documents about a patch.
+Select a specific pattern from the table, or add one:
 
-| 模式名称 | 中文 | 防御性差异报告记录项 |
+| Pattern name | Description | What to record in a defensive diff report |
 |---|---|---|
-| NOP fill | NOP 填充 | 涉及模块、偏移范围、原件及对照样本的哈希 |
-| branch override | 分支覆盖 | 受影响的函数、观察到的分支差异及影响 |
-| immediate patch | 立即数修改 | 涉及操作数、对照来源及数值差异 |
-| return-value substitution | 返回值替换 | 函数、测试夹具及观察到的返回值差异 |
-| pubkey substitution | 公钥替换 | 预期与观察到的公钥指纹、各自来源及批准的轮换记录 |
+| NOP fill | Fill with NOP instructions | Affected module, offset range, and hashes of the original and comparison samples |
+| branch override | Override a branch | Affected function, observed branch differences, and impact |
+| immediate patch | Change an immediate value | Affected operand, comparison source, and difference in values |
+| return-value substitution | Substitute a return value | Function, test fixture, and observed difference in return values |
+| pubkey substitution | Substitute a public key | Expected and observed public key fingerprints, their sources, and the approved rotation record |
 
-新增模式时，命名格式遵循 `<动作> + <目标>`（如 `string-table substitution`、
-`import-redirect patch`），并同步补充到此表。
+Name new patterns in the format `<action> + <target>` (for example, `string-table substitution` or
+`import-redirect patch`). Add them to this table.
 
-## 3.「证据与验证」强制收尾
+## 3. Required final section: Evidence and Verification
 
-**每一篇新增或改写的技术类文档 MUST** 以「证据与验证」收尾；如果只改写报告内
-独立的小节，则在该小节收尾。三项中任何一项无法确定时必须写 `unknown`，
-不能省略字段：
+**Every new or revised technical document MUST** end with an Evidence and Verification section.
+If you revise only one standalone section of a report, put it at the end of that section.
+If you cannot determine a value, enter `unknown`. Do not omit any of the three fields:
 
 ```markdown
-## 证据与验证
+## Evidence and Verification
 
-- 成功判据：<能支持结论的可观察结果，或 unknown>
-- 复验方法：<独立复核所需的样本版本、对照、记录或测试夹具，或 unknown>
-- 失败形态：<反例、测试失败的表现或不能得出结论的条件，或 unknown>
+- Success criterion: <observable result that supports the conclusion, or unknown>
+- Verification method: <sample version, comparison, record, or test fixture for an independent check, or unknown>
+- Failure condition: <counterexample, test failure, or condition that prevents a conclusion, or unknown>
 ```
 
-本规范不改变 [授权门禁](../../AGENTS.md)，也不将引用外部技术内容视为执行许可。
+This guide does not change the [authorization gate](../../AGENTS.md). A reference to external technical content does not grant permission to act.
 
-## 证据与验证
+## Evidence and Verification
 
-- 成功判据：读者能从记录中区分实际观察、推断及未知项，并找到支持结论的证据。
-- 复验方法：检查一篇新技术文档的最后一节是否包含上述三个字段，并按其复验方法核对结论。
-- 失败形态：缺失字段、将未复核事项写成已验证，或改名后无法判断受影响的安全控制。
+- Success criterion: The reader can distinguish observations, inferences, and unknowns. The reader can find evidence that supports each conclusion.
+- Verification method: Check that the final section of a new technical document has all three fields. Use its verification method to check the conclusions.
+- Failure condition: A field is missing, the document marks an unchecked result as verified, or a renamed action hides the affected security control.
