@@ -1,0 +1,36 @@
+{
+  "version": "1.0",
+  "boards": ["ctf-website", "apk-reverse", "pe-reverse", "windows", "general"],
+  "entries": [
+    {
+      "id": "web-control-review",
+      "board": "ctf-website",
+      "signals": ["JWT", "SSRF", "SQLi", "Web 访问控制"],
+      "files": ["ctf-website.md"]
+    },
+    {
+      "id": "apk-package-review",
+      "board": "apk-reverse",
+      "signals": ["APK", "DEX", "AndroidManifest.xml", "导出组件"],
+      "files": ["apk-reverse.md"]
+    },
+    {
+      "id": "pe-baseline-review",
+      "board": "pe-reverse",
+      "signals": ["PE", "Authenticode", "import table", "导入表", "节区"],
+      "files": ["pe-reverse.md"]
+    },
+    {
+      "id": "windows-host-triage",
+      "board": "windows",
+      "signals": ["Windows Event Log", "Sysmon", "service creation", "服务创建"],
+      "files": ["windows.md"]
+    },
+    {
+      "id": "general-format-review",
+      "board": "general",
+      "signals": ["file format", "protocol", "endianness", "文件格式", "字节序", "协议"],
+      "files": ["general.md"]
+    }
+  ]
+}

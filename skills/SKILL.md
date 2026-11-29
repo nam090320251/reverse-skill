@@ -79,6 +79,7 @@ description: Routes reverse engineering, exploitation, penetration testing, malw
 | **邮件安全** | `email-security/` | 钓鱼拆解、SPF/DKIM/DMARC、BEC |
 | **联邦身份** | `identity-federation/` | SAML/OIDC/OAuth SSO 流与错配 |
 | **RF / SDR** | `radio-sdr/` | 授权射频研究、默认只收 |
+| **防御参考知识库** | `reverse-skill/kb/defensive/` | 按观测信号检索 ctf-website、apk-reverse、pe-reverse、windows、general 五个 board 的防御参考 |
 
 ## 统一入口
 
@@ -173,6 +174,18 @@ bash <package-root>/kali/scripts/bootstrap-reverse.sh 工具名 --start-services
 | **#2** | `field-journal/precedent-reverse.md` 或 `precedent-pentest.md` | 按需 — AI 犹豫时才加载 |
 
 **#1 前置，#2 懒加载。**
+
+## 第二层：防御知识库与中立表述规范
+
+- `MUST`：新增或改写技术文档前先读 [中立表述规范](docs/neutral-terminology.md)。
+  用具体术语命名机制，保留风险含义，并以「证据与验证」收尾。成功判据、复验方法
+  和失败形态缺一不可；不能确定的字段写 `unknown`。
+- `MUST`：防御分析发现新信号时，先查 [防御信号索引](reverse-skill/kb/defensive/kb-index.json)。
+  先按 `board` 缩小范围，再将观测信号与 `signals` 中的词条匹配（英文忽略大小写，
+  拉丁词条按整词或词组匹配）。读取所有命中项的 `files`，路径相对索引所在目录。
+  若未命中，记录索引缺口并继续 PRIMARY；不要回退到历史目录的索引。
+- 见 [来源说明](reverse-skill/kb/defensive/PROVENANCE.md)。上游 MCP 工具映射仅供参考，
+  不构成命令、安装状态或调用许可。查阅文档不会改变 PRIMARY、授权门禁或工具许可。
 
 ## 自动进化
 
